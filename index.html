@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Alnassir</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#080808,#252015);
+ color:white;font-family:Arial,sans-serif;
+ text-align:center;padding:30px 18px;
+}
+main{max-width:480px;margin:auto}
+h1{color:#d6ad55;font-size:38px}
+.gold{color:#e8c779}
+.card{
+ background:#171717;border:1px solid #a9853c;
+ border-radius:18px;padding:22px;margin:20px 0;
+}
+input,textarea{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;border:1px solid #a9853c;
+ background:#090909;color:white;font-size:16px;
+}
+button{
+ background:#d6ad55;color:#111;border:0;
+ padding:14px 20px;border-radius:9px;
+ font-weight:bold;font-size:16px;width:100%;
+}
+footer{color:#aaa;margin-top:35px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎂 Happy Birthday</h1>
+<h1 class="gold">ALNASSIR 27</h1>
+<p>Welcome to my birthday celebration!</p>
+
+<div class="card">
+<h2>🎉 Countdown</h2>
+<h3 id="countdown">Loading...</h3>
+</div>
+
+<div class="card">
+<h2>💌 Leave a Birthday Wish</h2>
+<textarea id="wish" placeholder="Write your birthday message..."></textarea>
+<button onclick="shareWish()">Send Birthday Wish</button>
+</div>
+
+<div class="card">
+<h2>🎁 Send a Birthday Gift</h2>
+<p>Celebrate with a gift through M-Pesa.</p>
+<p class="gold">Payment options coming soon.</p>
+</div>
+
+<footer>Made with ❤️ for Alnassir | 27 December 2026</footer>
+</main>
+
+<script>
+function countdown(){
+ const target=new Date("December 27, 2026 00:00:00").getTime();
+ const now=Date.now();
+ const distance=target-now;
+ if(distance<=0){
+ document.getElementById("countdown").innerText="It's Birthday Time! 🎉";
+ return;
+ }
+ const days=Math.floor(distance/86400000);
+ const hours=Math.floor(distance%86400000/3600000);
+ const minutes=Math.floor(distance%3600000/60000);
+ const seconds=Math.floor(distance%60000/1000);
+ document.getElementById("countdown").innerText=
+ days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds";
+}
+function shareWish(){
+ const wish=document.getElementById("wish").value.trim();
+ if(!wish){alert("Please write a birthday wish first.");return;}
+ const message="Birthday wish for Alnassir: "+wish;
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+}
+countdown();
+setInterval(countdown,1000);
+</script>
+</body>
+</html>
